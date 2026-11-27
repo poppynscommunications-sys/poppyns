@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { hero, splash } from "@/content/home";
 import Icon from "@/components/shared/Icon";
-import Logo from "@/components/shared/Logo";
 
 // The intro plays once per full page load, not on every client-side return to "/".
 let splashPlayed = false;
@@ -180,9 +179,6 @@ export default function HeroIntro({ showSplash = true }: { showSplash?: boolean 
         <>
           <div ref={shellRef} className="splash-shell" />
           <div ref={uiRef} className="splash-ui" aria-hidden>
-            <div className="splash-logo">
-              <Logo priority />
-            </div>
             <div className="splash-foot">
               <span>{splash.footLeft}</span>
               <span ref={countRef}>000</span>

@@ -71,10 +71,6 @@ video {
 }
 
 /* ---------- keyframes ---------- */
-@keyframes popLogo {
-  0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-  100% { opacity: 1; transform: none; }
-}
 @keyframes spinAst {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -152,9 +148,7 @@ video {
   height: 100%;
   width: auto;
 }
-.splash-logo .logo,
 .footer-logo .logo,
-.splash-logo .logo img,
 .footer-logo .logo img {
   width: 100%;
   height: auto;
@@ -404,11 +398,6 @@ video {
   pointer-events: none;
   transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.splash-logo {
-  display: flex;
-  width: clamp(260px, 44vw, 640px);
-  animation: popLogo 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
 .splash-foot {
   position: absolute;
   bottom: 40px;
@@ -424,14 +413,30 @@ video {
   color: var(--muted);
   transition: color 0.6s ease;
 }
-.splash-ui[data-lit] .logo-dark {
-  opacity: 0;
-}
-.splash-ui[data-lit] .logo-light {
-  opacity: 1;
-}
 .splash-ui[data-lit] .splash-foot {
   color: var(--bg);
+}
+/* once the video is behind them, give the footer labels a dark backing so they
+   read on light frames too */
+.splash-foot {
+  align-items: flex-end;
+}
+.splash-foot span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.6s ease;
+}
+@media (max-width: 480px) {
+  .splash-foot {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+}
+.splash-ui[data-lit] .splash-foot span {
+  background: rgba(20, 20, 18, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 /* The film: starts full-screen behind a pinhole, ends docked in the hero slot */
